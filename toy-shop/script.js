@@ -29,7 +29,7 @@ const toys = [
   { name: "Jar",            price: 11,  picture: "images/jar.jpg" },
   { name: "Cake",           price: 1,   picture: "images/cake.jpg" },
   { name: "Ice Cream",      price: 1,   picture: "images/ice-cream.jpg" },
-  { name: "Bottle",         price: 1,   picture: "images/bottle.jpg" },
+  { name: "Fizzy Drink",    price: 1,   picture: "images/fizzy-drink.jpg" },
   { name: "Cooldrink",      price: 1,   picture: "images/cooldrink.jpg" },
   { name: "Muffin Tray",    price: 1,   picture: "images/muffin-tray.jpg" },
   { name: "Popcorn",        price: 1,   picture: "images/popcorn.jpg" },
