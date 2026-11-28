@@ -1,0 +1,308 @@
+/* style.css is like the clothes and colours of the page.
+   Try changing a colour and see what happens! */
+
+/* The whole page looks like a sheet of drawing paper */
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", sans-serif;
+  background: #fffdf7;
+  color: #444;
+  text-align: center;
+}
+
+/* The shop sign at the top */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 60px 16px 8px;
+}
+
+.teddy {
+  font-size: 3em;
+}
+
+/* The fluffy cloud around the shop name */
+.cloud {
+  margin: 0;
+  font-size: 2.6em;
+  padding: 16px 32px;
+  background: white;
+  border: 4px dotted #999;
+  border-radius: 60px;
+}
+
+/* The basket button floats in the top corner, so you can always see it */
+.basket-button {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  font-family: inherit;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #e0457b;
+  background: #ffe0ef;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* The shelf: toys sit in a grid, like on the drawing */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 36px 20px;
+  max-width: 1000px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+}
+
+/* One toy */
+.toy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The gold price on top of the picture */
+.price {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -14px;
+  padding: 2px 12px;
+  background: #b8962e;
+  color: white;
+  font-size: 1.4em;
+  font-weight: bold;
+  border-radius: 12px;
+}
+
+/* The box the picture sits in */
+.picture-box {
+  position: relative;
+  width: 100%;
+}
+
+/* The picture, in a pencil box */
+.picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: white;
+  border: 3px solid #555;
+  border-radius: 6px;
+  padding: 18px 8px 8px;
+  box-sizing: border-box;
+}
+
+.toy-name {
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+/* The pink oval Buy button underneath */
+.buy-button {
+  font-family: inherit;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #e0457b;
+  background: white;
+  border: 4px solid #ff7ab8;
+  border-radius: 50%;       /* makes it an oval */
+  padding: 8px 26px;
+  white-space: nowrap;  /* keep the words on one line */
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.buy-button:hover {
+  transform: scale(1.1);
+}
+
+/* A toy in the basket gets a pink glow */
+.in-basket .picture {
+  border-color: #ff7ab8;
+  box-shadow: 0 0 0 4px #ffd0e6;
+}
+
+.in-basket .buy-button {
+  background: #ff7ab8;
+  color: white;
+}
+
+/* The big red SOLD stamp. It hides until the toy is sold. */
+.sold-stamp {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+  padding: 4px 14px;
+  border: 5px solid #e53935;
+  border-radius: 10px;
+  color: #e53935;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 1.8em;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.sold .sold-stamp {
+  display: block;
+}
+
+/* Sold toys go a bit faded */
+.sold .picture,
+.sold .price {
+  opacity: 0.45;
+}
+
+.sold .buy-button,
+.buy-button:disabled {
+  color: #999;
+  border-color: #ccc;
+  cursor: default;
+  transform: none;
+}
+
+/* The basket and thank-you pop-ups */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.popup-box {
+  position: relative;
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.close-button,
+.remove-button {
+  font-family: inherit;
+  background: #ffe0ef;
+  color: #e0457b;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.1em;
+  padding: 6px 12px;
+}
+
+.remove-button {
+  padding: 2px 8px;
+}
+
+.basket-list {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.basket-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 2px dotted #ffb3d6;
+}
+
+.total {
+  font-size: 1.4em;
+  font-weight: bold;
+}
+
+.pay-button {
+  font-family: inherit;
+  font-size: 1.3em;
+  font-weight: bold;
+  color: white;
+  background: #7bd389;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+
+.pay-button:disabled {
+  background: #ccc;
+  cursor: default;
+}
+
+.big-emoji {
+  font-size: 3em;
+}
+
+/* The little message at the bottom */
+.message {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: #7bd389;
+  color: white;
+  font-size: 1.3em;
+  font-weight: bold;
+  padding: 14px 24px;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  width: max-content;
+  max-width: calc(100% - 32px);
+}
+
+/* "hidden" makes something disappear */
+.hidden {
+  display: none;
+}
+
+/* Things jump when something happens */
+.bounce {
+  animation: bounce 0.5s;
+}
+
+@keyframes bounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+footer {
+  background: #fff3c4;
+  padding: 16px;
+}
+
+.small {
+  font-size: 0.85em;
+}
+
+/* On small screens (like phones), make the sign a bit smaller */
+@media (max-width: 500px) {
+  .cloud { font-size: 1.8em; padding: 12px 20px; }
+  .teddy { font-size: 2em; }
+  .shelf { grid-template-columns: repeat(2, 1fr); }
+}
